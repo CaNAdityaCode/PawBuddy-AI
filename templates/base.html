@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}PawBuddy AI{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #26734d;
+            --dark-green: #194d35;
+            --cream: #fffaf0;
+            --light-green: #eaf4ed;
+            --orange: #e99b50;
+            --text: #303a32;
+            --white: #ffffff;
+            --border: #e5e9e3;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--white);
+            padding: 16px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: var(--green);
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-button {
+            background: var(--green);
+            color: white !important;
+            padding: 11px 19px;
+            border-radius: 25px;
+        }
+
+        .nav-button:hover {
+            background: var(--dark-green);
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 0;
+        }
+
+        /* BUTTONS */
+
+        button, .btn {
+            display: inline-block;
+            border: none;
+            background: var(--green);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover, .btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-1px);
+        }
+
+        /* CARDS */
+
+        .card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        /* FORMS */
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #d9e0d8;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 2px rgba(38,115,77,0.1);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 15px auto 0;
+        }
+
+        .flash-message {
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: var(--light-green);
+            color: var(--dark-green);
+            border: 1px solid #c8dfce;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: var(--dark-green);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 16px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .container {
+                width: 92%;
+                padding: 25px 0;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            button, .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">🐾 PawBuddy<span>AI</span></a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#services">Services</a>
+            <a href="/find-buddies">Find a Buddy</a>
+            <a href="/identify">Identify Pet</a>
+            <a href="/login" class="nav-button">Get Started</a>
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>🐾 PawBuddy AI</p>
+        <p>Care that feels like home.</p>
+        <p>© 2026 PawBuddy AI. All rights reserved.</p>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

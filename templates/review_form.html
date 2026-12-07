@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Review | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3e9;
+            color: #234b38;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: #174d38;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 12px;
+            color: #174d38;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .booking-info {
+            background: #f1f6ef;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .booking-info strong {
+            color: #174d38;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0 28px;
+        }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            font-size: 42px;
+            color: #d5d5d5;
+            cursor: pointer;
+            margin: 0;
+            transition: 0.2s;
+        }
+
+        .rating label:hover,
+        .rating label:hover ~ label,
+        .rating input:checked ~ label {
+            color: #e99b50;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #26734d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #26734d;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        .submit-btn:hover {
+            background: #174d38;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #26734d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #fff1e8;
+            color: #9b3d20;
+        }
+
+        @media(max-width: 600px) {
+            .review-card {
+                padding: 22px;
+            }
+
+            .rating label {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="{{ url_for('auth.parent_dashboard') }}" class="logo">
+            🐾 PawBuddy AI
+        </a>
+
+        <a href="{{ url_for('auth.parent_care_requests') }}">
+            My Bookings
+        </a>
+    </nav>
+
+    <div class="container">
+
+        <div class="review-card">
+
+            <h1>Share Your Experience</h1>
+
+            <p class="subtitle">
+                Your feedback helps other Pet Parents choose
+                trusted Pet Buddies.
+            </p>
+
+            <div class="booking-info">
+                <p>
+                    <strong>Pet:</strong>
+                    {{ booking['pet_name'] }}
+                </p>
+
+                <p>
+                    <strong>Service:</strong>
+                    {{ booking['service'] }}
+                </p>
+
+                <p>
+                    <strong>Booking Status:</strong>
+                    {{ booking['status'] }}
+                </p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label>How would you rate this Pet Buddy?</label>
+
+                <div class="rating">
+                    <input type="radio" id="star5" name="rating" value="5" required>
+                    <label for="star5">★</label>
+
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4">★</label>
+
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3">★</label>
+
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2">★</label>
+
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1">★</label>
+                </div>
+
+                <label for="review_text">Write Your Review</label>
+
+                <textarea
+                    id="review_text"
+                    name="review_text"
+                    maxlength="1000"
+                    placeholder="Share your experience with this Pet Buddy..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="submit-btn">
+                    Submit Review
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('auth.parent_care_requests') }}"
+               class="back-link">
+                ← Back to My Bookings
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

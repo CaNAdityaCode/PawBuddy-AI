@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f1;
+            padding: 30px 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        h1 {
+            color: #26734d;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .payment-card p {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .amount {
+            font-size: 21px;
+            font-weight: bold;
+            color: #26734d;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e3f5e9;
+            color: #26734d;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .failed {
+            background: #fde8e7;
+            color: #c0392b;
+        }
+
+        .refunded {
+            background: #fff1d9;
+            color: #946200;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            color: #777;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #26734d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🐾 Payment History</h1>
+    <p class="subtitle">View all your PawBuddy AI payment transactions.</p>
+
+    {% if payments %}
+
+        {% for payment in payments %}
+
+            <div class="payment-card">
+
+                <p>
+                    <strong>Transaction ID:</strong>
+                    {{ payment.transaction_id }}
+                </p>
+
+                <p>
+                    <strong>Pet Name:</strong>
+                    {{ payment.pet_name }}
+                </p>
+
+                <p>
+                    <strong>Service:</strong>
+                    {{ payment.service }}
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    {{ payment.payment_method }}
+                </p>
+
+                <p class="amount">
+                    ₹{{ payment.amount }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+
+                    {% if payment.status == "Successful" %}
+                        <span class="status">Successful</span>
+                    {% elif payment.status == "Failed" %}
+                        <span class="status failed">Failed</span>
+                    {% else %}
+                        <span class="status refunded">Refunded</span>
+                    {% endif %}
+                </p>
+
+                <p>
+                    <strong>Payment Date:</strong>
+                    {{ payment.paid_at or payment.created_at }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Payments Yet</h3>
+            <p>Your payment transactions will appear here.</p>
+        </div>
+
+    {% endif %}
+
+    {% if session.get("user_role") == "Pet Parent" %}
+        <a class="back" href="{{ url_for('auth.parent_dashboard') }}">
+            Back to Dashboard
+        </a>
+    {% else %}
+        <a class="back" href="{{ url_for('auth.buddy_dashboard') }}">
+            Back to Dashboard
+        </a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

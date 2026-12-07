@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Details | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f2;
+            color: #263b30;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #26734d;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .pet-card {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .pet-image {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            object-fit: cover;
+        }
+
+        .placeholder {
+            min-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e9f1e9;
+            font-size: 100px;
+        }
+
+        .details {
+            padding: 30px;
+        }
+
+        .details h2 {
+            color: #26734d;
+            font-size: 28px;
+            margin-bottom: 22px;
+        }
+
+        .detail-row {
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0ed;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .detail-row strong {
+            color: #263b30;
+        }
+
+        .detail-row span {
+            color: #666;
+            text-align: right;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .edit {
+            background: #26734d;
+        }
+
+        .back {
+            background: #e58a35;
+        }
+
+        .delete {
+            background: #dc3545;
+        }
+
+        .care-section {
+            background: white;
+            margin-top: 25px;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .care-section h2 {
+            color: #26734d;
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .care-section p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .care-section ul {
+            padding-left: 25px;
+        }
+
+        .care-section li {
+            padding: 8px 0;
+            line-height: 1.6;
+            color: #4d5c52;
+        }
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .care-note {
+            background: #fff7e9;
+            border-left: 4px solid #e58a35;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 18px;
+            background: #e5f5e9;
+            color: #26734d;
+            border-radius: 8px;
+        }
+
+        .empty-care {
+            color: #888;
+            font-style: italic;
+        }
+
+        @media (max-width: 700px) {
+            .pet-card {
+                grid-template-columns: 1fr;
+            }
+
+            .pet-image, .placeholder {
+                height: 250px;
+                min-height: 250px;
+            }
+
+            .details {
+                padding: 22px;
+            }
+
+            .care-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .care-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>🐾 Pet Profile</h1>
+        <p>View your pet's personal information and care guide.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- PET INFORMATION -->
+
+    <div class="pet-card">
+
+        {% if pet['photo_filename'] %}
+            <img
+                src="{{ url_for('static', filename='pet_uploads/' + pet['photo_filename']) }}"
+                alt="Photo of {{ pet['pet_name'] }}"
+                class="pet-image">
+        {% else %}
+            <div class="placeholder">
+                {% if pet['animal_type'] == 'Dog' %}
+                    🐕
+                {% elif pet['animal_type'] == 'Cat' %}
+                    🐈
+                {% else %}
+                    🐦
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="details">
+
+            <h2>{{ pet['pet_name'] }}</h2>
+
+            <div class="detail-row">
+                <strong>Animal Type</strong>
+                <span>{{ pet['animal_type'] }}</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Breed</strong>
+                <span>{{ pet['breed'] or 'Not provided' }}</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Age</strong>
+                <span>{{ pet['age'] or 'Not provided' }}</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Gender</strong>
+                <span>{{ pet['gender'] or 'Not provided' }}</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Weight</strong>
+                <span>
+                    {% if pet['weight'] is not none %}
+                        {{ pet['weight'] }} {{ pet['weight_unit'] }}
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="buttons">
+
+                <a href="{{ url_for('auth.edit_pet_route', pet_id=pet['id']) }}"
+                   class="btn edit">
+                    ✏️ Edit Profile
+                </a>
+
+                <a href="{{ url_for('auth.my_pets') }}"
+                   class="btn back">
+                    ← Back
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('auth.delete_pet_route', pet_id=pet['id']) }}"
+                      onsubmit="return confirm('Are you sure you want to permanently delete this pet profile?');">
+
+                    <button type="submit" class="btn delete">
+                        🗑️ Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BREED OVERVIEW -->
+
+    {% if care_info %}
+
+        <div class="care-section">
+            <h2>🐾 About {{ pet['pet_name'] }}</h2>
+            <p>{{ care_info.overview }}</p>
+        </div>
+
+        <!-- FOOD AND DAILY CARE -->
+
+        <div class="care-grid">
+
+            <div class="care-section">
+                <h2>🍎 Food & Nutrition</h2>
+
+                <ul>
+                    {% for item in care_info.food %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="care-section">
+                <h2>🛁 Daily Care</h2>
+
+                <ul>
+                    {% for item in care_info.care %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- HEALTH TIPS -->
+
+        <div class="care-section care-note">
+            <h2>❤️ General Health Tips</h2>
+
+            <ul>
+                {% for item in care_info.health %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    {% else %}
+
+        <div class="care-section">
+            <h2>🐾 Pet Care Information</h2>
+            <p class="empty-care">
+                Breed-specific information is not available yet.
+                Please check the saved animal type and breed.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <div class="care-section care-note">
+        <h2>⚕️ Important Note</h2>
+        <p>
+            These tips provide general pet-care guidance only.
+            Every pet has different needs. Consult a qualified
+            veterinarian for personalised nutrition and health advice.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

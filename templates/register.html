@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f7ef;
+            padding: 25px;
+            color: #26352e;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 470px;
+            background: white;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 8px 35px #00000010;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 29px;
+            font-weight: bold;
+            color: #28543e;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #e99b50;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #78847b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #26352e;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #405448;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #dce5da;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #3d7453;
+            box-shadow: 0 0 0 3px #3d745318;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #28543e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #193e2c;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #78847b;
+        }
+
+        .login-link a {
+            color: #d8893d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 11px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .error {
+            background: #fff0ed;
+            color: #a83225;
+        }
+
+        .success {
+            background: #eaf6ec;
+            color: #28543e;
+        }
+
+        @media(max-width: 480px) {
+            .register-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="logo">🐾 PawBuddy<span>AI</span></div>
+
+        <p class="subtitle">
+            Find trusted pet care and make your pet's life happier.
+        </p>
+
+        <h2>Create Your Account</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+
+            <label for="full_name">Full Name</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="Enter your full name"
+                maxlength="80"
+                autocomplete="name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="confirm_password">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Re-enter your password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="role">Choose Account Type</label>
+            <select id="role" name="role" required>
+                <option value="">Select account type</option>
+                <option value="Pet Parent">Pet Parent</option>
+                <option value="Pet Buddy">Pet Buddy</option>
+            </select>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Login here</a>
+        </p>
+
+        <p class="login-link">
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

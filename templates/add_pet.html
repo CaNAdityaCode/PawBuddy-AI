@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Pet | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f3;
+            padding: 30px 15px;
+            color: #263b30;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #26734d;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5ded7;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #26734d;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #26734d;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d5c3d;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #26734d;
+            text-decoration: none;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #fff1e8;
+            color: #9b4b20;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Your Pet 🐾</h1>
+    <p class="subtitle">Create a profile for your beloved pet.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('auth.add_pet_route') }}"
+          enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label for="pet_name">Pet Name *</label>
+            <input type="text" id="pet_name" name="pet_name"
+                   placeholder="Enter pet name" maxlength="60" required>
+        </div>
+
+        <div class="form-group">
+            <label for="animal_type">Animal Type *</label>
+            <select id="animal_type" name="animal_type" required>
+                <option value="">Select animal</option>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Bird">Bird</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="breed">Breed</label>
+            <input type="text" id="breed" name="breed"
+                   placeholder="Enter breed (if known)" maxlength="80">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="text" id="age" name="age"
+                       placeholder="e.g. 2 years" maxlength="30">
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Unknown">Unknown</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="weight">Weight</label>
+                <input type="number" id="weight" name="weight"
+                       placeholder="Enter weight" min="0.01"
+                       max="1000" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="weight_unit">Weight Unit</label>
+                <select id="weight_unit" name="weight_unit">
+                    <option value="kg">Kilograms (kg)</option>
+                    <option value="g">Grams (g)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="pet_photo">Pet Photo</label>
+            <input type="file" id="pet_photo" name="pet_photo"
+                   accept=".jpg,.jpeg,.png,.webp">
+        </div>
+
+        <button type="submit">Save Pet Profile</button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('auth.parent_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

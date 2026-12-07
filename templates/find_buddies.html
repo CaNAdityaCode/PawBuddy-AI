@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Pet Buddies | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f5;
+            color: #263b30;
+        }
+
+        header {
+            background: #174d38;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #174d38;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #68776e;
+            line-height: 1.6;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e5eee7;
+            margin-bottom: 30px;
+        }
+
+        .filter-box h2 {
+            color: #174d38;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #405448;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5e2d8;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #176b45;
+            box-shadow: 0 0 0 2px rgba(23,107,69,0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .filter-btn,
+        .reset-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .filter-btn {
+            background: #176b45;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #105335;
+        }
+
+        .reset-btn {
+            background: #e9f1eb;
+            color: #174d38;
+        }
+
+        .reset-btn:hover {
+            background: #dcebe0;
+        }
+
+        .results-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .results-heading h2 {
+            color: #174d38;
+            font-size: 23px;
+        }
+
+        .result-count {
+            background: #dff2e5;
+            color: #176b45;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .buddy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .buddy-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            border: 1px solid #e5eee7;
+            transition: 0.25s;
+        }
+
+        .buddy-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-area {
+            height: 220px;
+            background: #e6f0e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .buddy-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder {
+            font-size: 75px;
+        }
+
+        .buddy-info {
+            padding: 22px;
+        }
+
+        .buddy-info h2 {
+            color: #174d38;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .verification {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .verified {
+            background: #d9f4e3;
+            color: #18753d;
+        }
+
+        .detail {
+            margin: 11px 0;
+            color: #56665c;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .about {
+            margin-top: 15px;
+            color: #647168;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .price {
+            background: #edf7ef;
+            color: #174d38;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 17px;
+            font-weight: bold;
+        }
+
+        .booking-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #176b45;
+            color: white;
+            padding: 14px;
+            margin-top: 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .booking-btn:hover {
+            background: #105335;
+        }
+
+        .empty {
+            background: white;
+            padding: 45px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #68776e;
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #174d38;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718077;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .heading h1 {
+                font-size: 27px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .filter-box {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🐾 PawBuddy AI</h2>
+    <a href="{{ url_for('auth.parent_dashboard') }}">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Find Your Pet Buddy</h1>
+        <p>Search and compare verified Pet Buddies to find the right care for your pet.</p>
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+
+    <div class="filter-box">
+
+        <h2>🔍 Search & Filters</h2>
+
+        <form method="GET" action="{{ url_for('auth.find_buddies') }}">
+
+            <div class="filter-grid">
+
+                <div class="form-group">
+                    <label for="search">Search by Name</label>
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        placeholder="Enter Pet Buddy name"
+                        value="{{ search_query or '' }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Enter location"
+                        value="{{ selected_location or '' }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service</label>
+                    <select id="service" name="service">
+
+                        <option value="">All Services</option>
+
+                        {% for item in available_services %}
+                            <option
+                                value="{{ item }}"
+                                {% if selected_service == item %}selected{% endif %}
+                            >
+                                {{ item }}
+                            </option>
+                        {% endfor %}
+
+                        <option
+                            value="Multiple Services"
+                            {% if selected_service == 'Multiple Services' %}selected{% endif %}
+                        >
+                            Multiple Services
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="max_charge">Maximum Charges Per Day (₹)</label>
+                    <input
+                        type="number"
+                        id="max_charge"
+                        name="max_charge"
+                        min="1"
+                        step="1"
+                        placeholder="Example: 1000"
+                        value="{{ max_charge_value or '' }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="min_experience">Minimum Experience (Years)</label>
+                    <input
+                        type="number"
+                        id="min_experience"
+                        name="min_experience"
+                        min="0"
+                        max="60"
+                        step="1"
+                        placeholder="Example: 2"
+                        value="{{ min_experience_value or '' }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="sort_by">Sort Results</label>
+                    <select id="sort_by" name="sort_by">
+
+                        <option value="default"
+                            {% if sort_by == 'default' %}selected{% endif %}>
+                            Default
+                        </option>
+
+                        <option value="price_low"
+                            {% if sort_by == 'price_low' %}selected{% endif %}>
+                            Price: Low to High
+                        </option>
+
+                        <option value="price_high"
+                            {% if sort_by == 'price_high' %}selected{% endif %}>
+                            Price: High to Low
+                        </option>
+
+                        <option value="experience"
+                            {% if sort_by == 'experience' %}selected{% endif %}>
+                            Highest Experience
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+
+                <button type="submit" class="filter-btn">
+                    🔍 Apply Filters
+                </button>
+
+                <a
+                    href="{{ url_for('auth.find_buddies') }}"
+                    class="reset-btn"
+                >
+                    ↻ Reset Filters
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- BUDDY RESULTS -->
+
+    <div class="results-heading">
+
+        <h2>Available Verified Pet Buddies</h2>
+
+        <span class="result-count">
+            {{ buddies|length }} Buddy/Buddies Found
+        </span>
+
+    </div>
+
+    {% if buddies %}
+
+    <div class="buddy-grid">
+
+        {% for buddy in buddies %}
+
+        <div class="buddy-card">
+
+            <div class="photo-area">
+
+                {% if buddy['profile_photo'] %}
+
+                    <img
+                        class="buddy-photo"
+                        src="{{ url_for('static', filename='buddy_uploads/' + buddy['profile_photo']) }}"
+                        alt="Pet Buddy Profile Photo"
+                    >
+
+                {% else %}
+
+                    <div class="placeholder">👤</div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="buddy-info">
+
+                <h2>{{ buddy['full_name'] }}</h2>
+
+                <span class="verification verified">
+                    ✓ Verified
+                </span>
+
+                <p class="detail">
+                    <strong>Experience:</strong>
+                    {{ buddy['experience_years'] }} years
+                </p>
+
+                <p class="detail">
+                    <strong>Services:</strong>
+                    {{ buddy['services'] }}
+                </p>
+
+                <p class="detail">
+                    <strong>Location:</strong>
+                    {{ buddy['location'] }}
+                </p>
+
+                <p class="about">
+                    <strong>About:</strong><br>
+                    {{ buddy['about'] or 'No description added yet.' }}
+                </p>
+
+                <div class="price">
+                    ₹{{ "%.2f"|format(buddy['charges_per_day']|float) }} / day
+                </div>
+
+                <a
+                    href="{{ url_for('auth.request_booking', buddy_id=buddy['user_id']) }}"
+                    class="booking-btn"
+                >
+                    📅 Request Booking →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        <h2>No Matching Pet Buddies Found 🐾</h2>
+
+        <p>Try changing your search or filter options.</p>
+
+        <br>
+
+        <a href="{{ url_for('auth.find_buddies') }}" class="reset-btn">
+            Clear All Filters
+        </a>
+
+    </div>
+
+    {% endif %}
+
+    <a class="back-link" href="{{ url_for('auth.parent_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<footer>
+    © 2026 PawBuddy AI | Connecting Pets with Caring People
+</footer>
+
+</body>
+</html>

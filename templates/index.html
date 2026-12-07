@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawBuddy AI | Pet Care Made Easy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+
+    <!-- PAWBUDDY LOGO -->
+    <a href="{{ url_for('home') }}" class="logo" title="Go to PawBuddy Home">
+        🐾 PawBuddy<span>AI</span>
+    </a>
+
+    <nav>
+        <a href="{{ url_for('home') }}#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="{{ url_for('auth.find_buddies') }}">Find a Buddy</a>
+        <a href="#identify">Identify Pet</a>
+    </nav>
+
+    <a href="{{ url_for('auth.login') }}" class="nav-btn">
+        Get Started
+    </a>
+
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <p class="tagline">YOUR PET'S SECOND HOME</p>
+
+        <h1>Care that feels like <span>home.</span></h1>
+
+        <p>
+            Find trusted Pet Buddies who care for your furry and feathered
+            friends whenever you need a helping hand.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('auth.find_buddies') }}" class="primary-btn">
+                Find a Pet Buddy →
+            </a>
+
+            <a href="#identify" class="secondary-btn">
+                Identify Your Pet
+            </a>
+        </div>
+
+        <div class="hero-note">
+            🐶 Dogs &nbsp; 🐱 Cats &nbsp; 🐦 Birds
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=900"
+            alt="Happy dog">
+    </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="section" id="services">
+
+    <div class="section-heading">
+        <p class="tagline">WHAT WE OFFER</p>
+        <h2>Everything your pet needs</h2>
+        <p>Simple and convenient pet care services.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🐶</div>
+            <h3>Dog Care</h3>
+            <p>Find a buddy for your dog's daily care and companionship.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🐱</div>
+            <h3>Cat Care</h3>
+            <p>Comfortable and friendly care for your feline friends.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🐦</div>
+            <h3>Bird Care</h3>
+            <p>Find someone to look after your feathered companions.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- AI PET IDENTIFICATION -->
+<section class="identify-section" id="identify">
+
+    <div class="section-heading">
+        <p class="tagline">SMART PET TECHNOLOGY</p>
+        <h2>Identify your pet</h2>
+        <p>
+            Capture a clear photo or upload an image of your dog, cat or bird.
+        </p>
+    </div>
+
+    <div class="camera-box">
+
+        <video id="cameraPreview" autoplay playsinline></video>
+
+        <img id="photoPreview" alt="Selected pet photo">
+
+        <p id="cameraMessage">Camera preview will appear here</p>
+
+        <div class="camera-buttons">
+
+            <button type="button" onclick="startCamera()">
+                Start Camera
+            </button>
+
+            <button type="button" onclick="capturePhoto()">
+                Capture Photo
+            </button>
+
+            <label class="upload-btn">
+                Upload Photo
+                <input type="file" id="photoUpload" accept="image/*" hidden>
+            </label>
+
+        </div>
+
+        <canvas id="photoCanvas" hidden></canvas>
+
+        <button
+            type="button"
+            class="identify-btn"
+            onclick="identifyAnimal()">
+            Identify Animal
+        </button>
+
+        <div id="identifyResult">
+            <p>Allow camera access when your browser asks.</p>
+        </div>
+
+        <!-- PERSONALIZED FEEDING PLAN -->
+        <div id="feedingSection" style="display: none;">
+
+            <h2>🐾 Personalised Pet Feeding Plan</h2>
+
+            <p>
+                Tell us more about your pet to prepare feeding guidance.
+            </p>
+
+            <form id="feedingForm">
+
+                <div class="feeding-field">
+                    <label for="petName">Pet Name</label>
+                    <input
+                        type="text"
+                        id="petName"
+                        placeholder="Enter your pet's name"
+                        required>
+                </div>
+
+                <div class="feeding-field">
+                    <label for="petAge">Pet Age (Years)</label>
+                    <input
+                        type="number"
+                        id="petAge"
+                        min="0"
+                        max="50"
+                        step="0.1"
+                        placeholder="Example: 2"
+                        required>
+                </div>
+
+                <div class="feeding-field">
+                    <label for="petWeight">Pet Weight</label>
+                    <input
+                        type="number"
+                        id="petWeight"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter weight"
+                        required>
+                </div>
+
+                <div class="feeding-field">
+                    <label for="weightUnit">Weight Unit</label>
+                    <select id="weightUnit" required>
+                        <option value="kg">Kilograms (kg)</option>
+                        <option value="g">Grams (g)</option>
+                    </select>
+                </div>
+
+                <div class="feeding-field">
+                    <label for="activityLevel">Activity Level</label>
+                    <select id="activityLevel" required>
+                        <option value="">Select activity level</option>
+                        <option value="Low">Low</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="feeding-field">
+                    <label for="bodyCondition">Body Condition</label>
+                    <select id="bodyCondition" required>
+                        <option value="">Select body condition</option>
+                        <option value="Underweight">Underweight</option>
+                        <option value="Ideal">Ideal</option>
+                        <option value="Overweight">Overweight</option>
+                        <option value="Not sure">Not sure</option>
+                    </select>
+                </div>
+
+                <div class="feeding-field">
+                    <label for="foodPreference">Food Preference</label>
+                    <select id="foodPreference" required>
+                        <option value="">Select food preference</option>
+                        <option value="Dry Food">Dry Food</option>
+                        <option value="Wet Food">Wet Food</option>
+                        <option value="Mixed Food">Mixed Food</option>
+                        <option value="Fresh Food">Fresh Food</option>
+                        <option value="Not sure">Not sure</option>
+                    </select>
+                </div>
+
+                <div class="feeding-field">
+                    <label for="foodAllergies">
+                        Food Allergies or Restrictions
+                    </label>
+
+                    <textarea
+                        id="foodAllergies"
+                        placeholder="Mention allergies or foods your pet must avoid. Enter None if there are no known allergies."
+                        rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="identify-btn">
+                    Generate Feeding Plan
+                </button>
+
+            </form>
+
+            <div id="feedingResult"></div>
+
+            <p class="demo-note">
+                Feeding guidance is an estimate and should be reviewed
+                with a qualified veterinarian. Do not use this form
+                to diagnose or treat health conditions.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section">
+
+    <div class="section-heading">
+        <p class="tagline">SIMPLE PROCESS</p>
+        <h2>How PawBuddy works</h2>
+    </div>
+
+    <div class="steps-grid">
+
+        <div>
+            <span>01</span>
+            <h3>Create Profile</h3>
+            <p>Register and add your pet details.</p>
+        </div>
+
+        <div>
+            <span>02</span>
+            <h3>Find a Buddy</h3>
+            <p>Explore suitable pet-care providers.</p>
+        </div>
+
+        <div>
+            <span>03</span>
+            <h3>Book a Service</h3>
+            <p>Choose dates and request a booking.</p>
+        </div>
+
+        <div>
+            <span>04</span>
+            <h3>Relax</h3>
+            <p>Let your pet enjoy friendly care.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🐾 PawBuddy AI</h2>
+    <p>Making pet care easier, safer and friendlier.</p>
+    <p>© 2026 PawBuddy AI | Academic Project</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

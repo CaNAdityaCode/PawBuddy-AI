@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Care Requests | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f3;
+            color: #263b2e;
+        }
+
+        header {
+            background: #26734d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 { font-size: 23px; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading { margin-bottom: 25px; }
+
+        .heading h1 {
+            color: #26734d;
+            margin-bottom: 8px;
+        }
+
+        .heading p { color: #68766c; }
+
+        .top-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .history-btn {
+            display: inline-block;
+            background: #e5f1e8;
+            color: #26734d;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #e4f4e8;
+            color: #26734d;
+        }
+
+        .request-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .card-top h2 {
+            color: #26734d;
+            font-size: 21px;
+        }
+
+        .status {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .Pending { background: #fff0cf; color: #9a6500; }
+        .Accepted { background: #dff3e5; color: #26734d; }
+        .Rejected { background: #ffe1e1; color: #b42318; }
+        .Cancelled { background: #eeeeee; color: #666; }
+        .Completed { background: #dceaff; color: #2459a6; }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 17px;
+            margin-bottom: 20px;
+        }
+
+        .detail {
+            background: #f7faf6;
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .detail small {
+            display: block;
+            color: #718075;
+            margin-bottom: 6px;
+        }
+
+        .detail strong { color: #263b2e; }
+
+        .message-box {
+            background: #fff8ed;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .cancel-btn {
+            background: #c94b42;
+            color: white;
+            border: none;
+            padding: 11px 19px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cancel-btn:hover { background: #a93630; }
+
+        .pay-btn, .review-btn, .view-review-btn {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .pay-btn { background: #26734d; }
+        .pay-btn:hover { background: #1d593b; }
+
+        .review-btn {
+            background: #e99b50;
+            color: #263b2e;
+        }
+
+        .review-btn:hover { background: #d98738; }
+
+        .view-review-btn {
+            background: #e5f1e8;
+            color: #26734d;
+        }
+
+        .paid-label, .reviewed-label {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .paid-label {
+            background: #e3f5e9;
+            color: #26734d;
+        }
+
+        .reviewed-label {
+            background: #fff0d9;
+            color: #93601c;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty h2 {
+            color: #26734d;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #68766c;
+            margin-bottom: 20px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            background: #26734d;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718075;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 17px 5%; }
+            .container { margin: 25px auto; }
+            .request-card { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🐾 PawBuddy AI</h2>
+    <a href="{{ url_for('auth.parent_dashboard') }}">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>My Care Requests</h1>
+        <p>Track your pet-care bookings and their current status.</p>
+
+        <div class="top-actions">
+            <a href="{{ url_for('auth.payment_history') }}" class="history-btn">
+                View Payment History
+            </a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if requests %}
+
+        {% for booking in requests %}
+
+            <div class="request-card">
+
+                <div class="card-top">
+                    <h2>🐾 {{ booking['pet_name'] }}</h2>
+
+                    <span class="status {{ booking['status'] }}">
+                        {{ booking['status'] }}
+                    </span>
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <small>Service</small>
+                        <strong>{{ booking['service'] }}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Booking Date</small>
+                        <strong>{{ booking['booking_date'] }}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Duration</small>
+                        <strong>{{ booking['duration_days'] }} day(s)</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Charges Per Day</small>
+                        <strong>₹{{ "%.2f"|format(booking['charges_per_day']) }}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Total Amount</small>
+                        <strong>₹{{ "%.2f"|format(booking['total_amount']) }}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Request Status</small>
+                        <strong>{{ booking['status'] }}</strong>
+                    </div>
+
+                </div>
+
+                {% if booking['message'] %}
+                    <div class="message-box">
+                        <strong>Your Message:</strong><br>
+                        {{ booking['message'] }}
+                    </div>
+                {% endif %}
+
+                <div class="actions">
+
+                    {% if booking['status'] == 'Pending' %}
+
+                        <form method="POST"
+                              action="{{ url_for('auth.cancel_booking_request', request_id=booking['id']) }}"
+                              onsubmit="return confirm('Are you sure you want to cancel this booking request?');">
+
+                            <button type="submit" class="cancel-btn">
+                                Cancel Request
+                            </button>
+
+                        </form>
+
+                    {% elif booking['status'] == 'Accepted' %}
+
+                        {% if booking['payment_status'] == 'Successful' %}
+
+                            <span class="paid-label">
+                                ✓ Payment Completed
+                            </span>
+
+                        {% else %}
+
+                            <a href="{{ url_for('auth.payment', request_id=booking['id']) }}"
+                               class="pay-btn">
+                                Pay Now
+                            </a>
+
+                        {% endif %}
+
+                    {% elif booking['status'] == 'Completed' %}
+
+                        {% if booking.get('review') %}
+
+                            <span class="reviewed-label">
+                                ✓ Review Submitted
+                            </span>
+
+                            <a href="{{ url_for('auth.buddy_reviews', buddy_id=booking['buddy_id']) }}"
+                               class="view-review-btn">
+                                View Reviews
+                            </a>
+
+                        {% else %}
+
+                            <a href="{{ url_for('auth.submit_review', request_id=booking['id']) }}"
+                               class="review-btn">
+                                ★ Leave a Review
+                            </a>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Care Requests Yet</h2>
+            <p>You have not requested any pet-care bookings.</p>
+
+            <a href="{{ url_for('auth.find_buddies') }}" class="browse-btn">
+                Find a Pet Buddy
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 PawBuddy AI | Care that feels like home.
+</footer>
+
+</body>
+</html>

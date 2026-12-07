@@ -1,0 +1,394 @@
+
+{
+  "dog_beagle": {
+    "animal": "Dog",
+    "breed": "Beagle",
+    "overview": "Beagles are friendly, curious and energetic dogs. They have a strong sense of smell and enjoy exploring their surroundings.",
+    "food": [
+      "Provide complete and balanced dog food.",
+      "Include suitable animal-protein sources.",
+      "Monitor food portions because Beagles can gain excess weight.",
+      "Keep fresh drinking water available."
+    ],
+    "care": [
+      "Provide daily walks and playtime.",
+      "Use scent games and mental activities.",
+      "Brush the coat regularly.",
+      "Clean the ears and maintain dental hygiene."
+    ],
+    "health": [
+      "Maintain a healthy body weight.",
+      "Arrange regular veterinary check-ups.",
+      "Monitor ear cleanliness and mobility.",
+      "Discuss breed-related health risks with a veterinarian."
+    ]
+  },
+  "dog_german_shepherd": {
+    "animal": "Dog",
+    "breed": "German Shepherd",
+    "overview": "German Shepherds are intelligent, loyal and active dogs. They are commonly known for their working abilities and strong bonds with their families.",
+    "food": [
+      "Provide complete and balanced dog food suitable for the dog's life stage.",
+      "Include appropriate protein sources such as chicken or fish.",
+      "Adjust portions according to age, weight and activity level.",
+      "Keep fresh drinking water available."
+    ],
+    "care": [
+      "Brush regularly to manage shedding.",
+      "Provide daily exercise and mental activities.",
+      "Use consistent, positive-reinforcement training.",
+      "Maintain regular grooming and dental hygiene."
+    ],
+    "health": [
+      "Arrange regular veterinary check-ups.",
+      "Maintain a healthy body weight.",
+      "Monitor mobility and changes in behaviour.",
+      "Ask a veterinarian about breed-related health risks."
+    ]
+  },
+  "dog_golden_retriever": {
+    "animal": "Dog",
+    "breed": "Golden Retriever",
+    "overview": "Golden Retrievers are friendly, affectionate and intelligent dogs. They enjoy family activities, exercise and learning new commands.",
+    "food": [
+      "Provide complete and balanced dog food.",
+      "Include suitable protein sources.",
+      "Control portions to help prevent excess weight.",
+      "Provide clean drinking water throughout the day."
+    ],
+    "care": [
+      "Brush the coat several times a week.",
+      "Provide regular walks, swimming or playtime.",
+      "Offer training and interactive games.",
+      "Maintain ear, dental and nail hygiene."
+    ],
+    "health": [
+      "Monitor body weight and joint mobility.",
+      "Arrange regular veterinary check-ups.",
+      "Keep ears clean and check for unusual changes.",
+      "Discuss breed-related health risks with a veterinarian."
+    ]
+  },
+  "dog_labrador": {
+    "animal": "Dog",
+    "breed": "Labrador Retriever",
+    "overview": "Labradors are friendly, social and energetic dogs. They are intelligent, enjoy outdoor activities and usually respond well to training.",
+    "food": [
+      "Provide complete and balanced dog food.",
+      "Include suitable animal-protein sources.",
+      "Measure food portions to help prevent weight gain.",
+      "Always provide fresh drinking water."
+    ],
+    "care": [
+      "Provide daily walks and active play.",
+      "Use games and training to keep the dog mentally active.",
+      "Brush the coat regularly.",
+      "Maintain dental, ear and nail hygiene."
+    ],
+    "health": [
+      "Monitor body weight regularly.",
+      "Observe mobility and activity levels.",
+      "Schedule routine veterinary check-ups.",
+      "Discuss breed-related health risks with a veterinarian."
+    ]
+  },
+  "dog_pomeranian": {
+    "animal": "Dog",
+    "breed": "Pomeranian",
+    "overview": "Pomeranians are small, lively and confident dogs. They have a fluffy double coat and enjoy attention and interactive play.",
+    "food": [
+      "Provide balanced food designed for small-breed dogs.",
+      "Offer appropriately sized food pieces.",
+      "Feed suitable portions based on age and activity.",
+      "Keep fresh water available."
+    ],
+    "care": [
+      "Brush the fluffy coat regularly.",
+      "Provide short walks and indoor play.",
+      "Use gentle positive-reinforcement training.",
+      "Pay attention to dental and nail care."
+    ],
+    "health": [
+      "Maintain regular dental check-ups.",
+      "Monitor breathing, movement and behaviour.",
+      "Arrange routine veterinary visits.",
+      "Ask a veterinarian about common small-breed health concerns."
+    ]
+  },
+  "dog_pug": {
+    "animal": "Dog",
+    "breed": "Pug",
+    "overview": "Pugs are affectionate, playful and social dogs. They have a compact body and a short muzzle, so they need special attention during exercise and hot weather.",
+    "food": [
+      "Provide balanced dog food suitable for small breeds.",
+      "Control portions to avoid unnecessary weight gain.",
+      "Offer fresh drinking water.",
+      "Avoid excessive treats."
+    ],
+    "care": [
+      "Provide gentle daily exercise.",
+      "Avoid strenuous activity in hot or humid weather.",
+      "Clean facial folds gently and keep them dry.",
+      "Maintain regular dental and coat care."
+    ],
+    "health": [
+      "Monitor breathing and exercise tolerance.",
+      "Watch for signs of overheating.",
+      "Maintain a healthy body weight.",
+      "Arrange regular veterinary check-ups."
+    ]
+  },
+  "dog_shih_tzu": {
+    "animal": "Dog",
+    "breed": "Shih Tzu",
+    "overview": "Shih Tzus are affectionate, friendly and companionable dogs. They have a long coat and usually enjoy spending time with their families.",
+    "food": [
+      "Provide complete and balanced small-breed dog food.",
+      "Choose food appropriate for the dog's life stage.",
+      "Serve suitable portions based on weight and activity.",
+      "Provide fresh drinking water."
+    ],
+    "care": [
+      "Brush the long coat regularly to prevent tangles.",
+      "Arrange regular professional grooming if needed.",
+      "Keep the area around the eyes clean.",
+      "Provide gentle walks and indoor play."
+    ],
+    "health": [
+      "Monitor eye cleanliness and comfort.",
+      "Pay attention to breathing, especially in hot weather.",
+      "Maintain regular dental care.",
+      "Arrange routine veterinary check-ups."
+    ]
+  },
+  "cat_bengal": {
+    "animal": "Cat",
+    "breed": "Bengal",
+    "overview": "Bengal cats are active, intelligent and curious. They have a distinctive spotted or marbled coat and enjoy climbing and interactive play.",
+    "food": [
+      "Provide complete and balanced cat food.",
+      "Include appropriate animal-protein sources.",
+      "Provide fresh drinking water.",
+      "Adjust portions according to age, weight and activity."
+    ],
+    "care": [
+      "Provide climbing spaces and interactive toys.",
+      "Schedule daily play sessions.",
+      "Brush the coat regularly.",
+      "Keep the litter box clean."
+    ],
+    "health": [
+      "Arrange regular veterinary check-ups.",
+      "Monitor appetite, weight and behaviour.",
+      "Maintain dental hygiene.",
+      "Discuss breed-related health concerns with a veterinarian."
+    ]
+  },
+  "cat_british_shorthair": {
+    "animal": "Cat",
+    "breed": "British Shorthair",
+    "overview": "British Shorthair cats are calm, affectionate and independent. They have a round face, sturdy body and dense coat.",
+    "food": [
+      "Provide complete and balanced cat food.",
+      "Use measured portions to help maintain a healthy weight.",
+      "Include suitable animal-protein sources.",
+      "Keep fresh water available."
+    ],
+    "care": [
+      "Brush the dense coat regularly.",
+      "Provide daily interactive play.",
+      "Maintain a clean litter box.",
+      "Keep scratching posts and comfortable resting spaces."
+    ],
+    "health": [
+      "Monitor body weight and activity.",
+      "Arrange regular veterinary examinations.",
+      "Maintain dental hygiene.",
+      "Discuss breed-related health risks with a veterinarian."
+    ]
+  },
+  "cat_maine_coon": {
+    "animal": "Cat",
+    "breed": "Maine Coon",
+    "overview": "Maine Coons are large, friendly and intelligent cats. They have long coats, bushy tails and often enjoy interactive activities.",
+    "food": [
+      "Provide complete and balanced cat food.",
+      "Choose food suitable for the cat's life stage.",
+      "Adjust portions according to size and activity.",
+      "Provide fresh drinking water."
+    ],
+    "care": [
+      "Brush the long coat regularly.",
+      "Provide climbing areas and interactive toys.",
+      "Clean the ears when necessary.",
+      "Maintain regular litter-box and dental hygiene."
+    ],
+    "health": [
+      "Monitor weight and mobility.",
+      "Arrange routine veterinary check-ups.",
+      "Discuss breed-related heart and joint concerns with a veterinarian.",
+      "Observe changes in appetite and behaviour."
+    ]
+  },
+  "cat_persian": {
+    "animal": "Cat",
+    "breed": "Persian",
+    "overview": "Persian cats are calm and gentle companions. They are known for their long, fluffy coats and distinctive flat faces.",
+    "food": [
+      "Provide complete and balanced cat food.",
+      "Choose food suitable for the cat's age and needs.",
+      "Monitor food portions and body weight.",
+      "Keep fresh water available."
+    ],
+    "care": [
+      "Brush the long coat daily to prevent tangles.",
+      "Gently clean the eye area when needed.",
+      "Keep the litter box clean.",
+      "Provide a comfortable and calm environment."
+    ],
+    "health": [
+      "Monitor breathing and eye comfort.",
+      "Keep facial folds clean when necessary.",
+      "Arrange regular veterinary check-ups.",
+      "Discuss breed-related health concerns with a veterinarian."
+    ]
+  },
+  "cat_siamese": {
+    "animal": "Cat",
+    "breed": "Siamese",
+    "overview": "Siamese cats are social, vocal and intelligent. They enjoy human interaction, playtime and exploring their environment.",
+    "food": [
+      "Provide complete and balanced cat food.",
+      "Include suitable animal-protein sources.",
+      "Adjust portions according to activity and weight.",
+      "Provide fresh drinking water."
+    ],
+    "care": [
+      "Schedule daily interactive play.",
+      "Provide toys and climbing spaces.",
+      "Brush the short coat regularly.",
+      "Maintain litter-box and dental hygiene."
+    ],
+    "health": [
+      "Monitor appetite and body weight.",
+      "Arrange regular veterinary examinations.",
+      "Observe changes in behaviour and activity.",
+      "Discuss breed-related health risks with a veterinarian."
+    ]
+  },
+  "bird_african_grey": {
+    "animal": "Bird",
+    "breed": "African Grey Parrot",
+    "overview": "African Grey Parrots are highly intelligent and social birds. They are known for their learning abilities, communication and need for mental stimulation.",
+    "food": [
+      "Use a suitable formulated parrot pellet diet as the dietary base.",
+      "Offer bird-safe vegetables and suitable fruits.",
+      "Provide fresh drinking water daily.",
+      "Consult an avian veterinarian about a balanced diet."
+    ],
+    "care": [
+      "Provide daily interaction and mental enrichment.",
+      "Offer safe toys and climbing activities.",
+      "Keep the cage clean and spacious.",
+      "Provide supervised exercise outside the cage in a safe area."
+    ],
+    "health": [
+      "Arrange regular avian veterinary check-ups.",
+      "Monitor feather condition and eating habits.",
+      "Watch for changes in droppings or behaviour.",
+      "Provide a safe, smoke-free and well-ventilated environment."
+    ]
+  },
+  "bird_budgerigar": {
+    "animal": "Bird",
+    "breed": "Budgerigar",
+    "overview": "Budgerigars, also called budgies, are small, colourful and social parrots. They enjoy flying, playing and interacting with their surroundings.",
+    "food": [
+      "Provide a balanced budgerigar diet with suitable formulated pellets.",
+      "Offer appropriate fresh vegetables.",
+      "Use seeds in controlled amounts as advised by an avian veterinarian.",
+      "Provide clean drinking water every day."
+    ],
+    "care": [
+      "Provide a spacious cage and safe flying opportunities.",
+      "Offer toys and social interaction.",
+      "Clean food and water containers regularly.",
+      "Keep the cage away from kitchen fumes and smoke."
+    ],
+    "health": [
+      "Monitor feathers, activity and appetite.",
+      "Arrange regular avian veterinary check-ups.",
+      "Observe droppings for unusual changes.",
+      "Provide a clean and safe living environment."
+    ]
+  },
+  "bird_cockatiel": {
+    "animal": "Bird",
+    "breed": "Cockatiel",
+    "overview": "Cockatiels are friendly and social parrots. They are recognised by their head crest and enjoy interaction, whistling and gentle play.",
+    "food": [
+      "Provide a balanced formulated pellet diet.",
+      "Offer suitable fresh vegetables and limited fruits.",
+      "Keep seed portions controlled.",
+      "Provide clean drinking water daily."
+    ],
+    "care": [
+      "Provide daily social interaction.",
+      "Offer safe toys and supervised exercise.",
+      "Maintain a clean cage and feeding area.",
+      "Provide suitable opportunities for bathing."
+    ],
+    "health": [
+      "Monitor appetite and feather condition.",
+      "Arrange regular avian veterinary visits.",
+      "Observe breathing and activity changes.",
+      "Keep the bird away from smoke and harmful fumes."
+    ]
+  },
+  "bird_indian_ringneck": {
+    "animal": "Bird",
+    "breed": "Indian Ringneck Parakeet",
+    "overview": "Indian Ringneck Parakeets are intelligent and active birds. They are known for their long tails, colourful feathers and ability to learn sounds.",
+    "food": [
+      "Provide a suitable formulated parrot pellet diet.",
+      "Offer bird-safe vegetables and limited fruits.",
+      "Avoid relying only on seeds.",
+      "Provide clean drinking water every day."
+    ],
+    "care": [
+      "Provide a spacious cage with suitable perches.",
+      "Offer daily interaction and enrichment.",
+      "Provide safe toys for chewing and playing.",
+      "Allow supervised exercise in a secure area."
+    ],
+    "health": [
+      "Arrange regular avian veterinary examinations.",
+      "Monitor feather quality and appetite.",
+      "Watch for changes in droppings and behaviour.",
+      "Maintain a clean, safe and smoke-free environment."
+    ]
+  },
+  "bird_lovebird": {
+    "animal": "Bird",
+    "breed": "Lovebird",
+    "overview": "Lovebirds are small, active and social parrots. They are playful birds that need interaction, enrichment and a suitable living environment.",
+    "food": [
+      "Provide a balanced formulated pellet diet.",
+      "Offer suitable vegetables and limited fruits.",
+      "Keep seed portions controlled.",
+      "Provide fresh drinking water daily."
+    ],
+    "care": [
+      "Provide a spacious and secure cage.",
+      "Offer safe toys and daily interaction.",
+      "Clean the cage and food containers regularly.",
+      "Provide supervised exercise and play opportunities."
+    ],
+    "health": [
+      "Monitor appetite and feather condition.",
+      "Arrange regular avian veterinary check-ups.",
+      "Watch for unusual behaviour or changes in droppings.",
+      "Keep the bird away from smoke and harmful household fumes."
+    ]
+  }
+}

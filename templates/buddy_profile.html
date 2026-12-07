@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Buddy Profile | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f5;
+            color: #26352b;
+        }
+
+        header {
+            background: #1d6b46;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #1d6b46;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dfd8;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #1d6b46;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* PROFILE PHOTO */
+
+        .photo-section {
+            text-align: center;
+            margin-bottom: 28px;
+            padding: 22px;
+            background: #f7faf7;
+            border: 1px dashed #b8cdbd;
+            border-radius: 12px;
+        }
+
+        .photo-preview {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1d6b46;
+            margin: 10px auto 18px;
+            display: block;
+            background: #e8f1e9;
+        }
+
+        .photo-placeholder {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: #e3eee5;
+            color: #1d6b46;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            margin: 10px auto 18px;
+            border: 4px solid #1d6b46;
+        }
+
+        .photo-input {
+            max-width: 350px;
+            margin: auto;
+            background: white;
+        }
+
+        .photo-hint {
+            color: #777;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .recommendation {
+            background: #f0f7f1;
+            border: 1px solid #cfe3d3;
+            padding: 16px;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+        .recommendation p {
+            color: #496451;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .recommendation strong {
+            color: #1d6b46;
+            font-size: 19px;
+        }
+
+        .suggestion-btn {
+            margin-top: 12px;
+            padding: 9px 15px;
+            background: #e99b50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .suggestion-btn:hover {
+            background: #cf8037;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+            color: #b42318;
+        }
+
+        .messages .success {
+            color: #1d6b46;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: #1d6b46;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #155437;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1d6b46;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 22px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🐾 PawBuddy AI</h2>
+    <a href="{{ url_for('auth.buddy_dashboard') }}">Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>Complete Your Pet Buddy Profile</h1>
+
+    <p class="subtitle">
+        Tell pet parents about yourself, your experience and
+        the pet-care services you provide.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="messages">
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('auth.buddy_profile') }}"
+          enctype="multipart/form-data">
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="photo-section">
+
+            <label>📸 Your Profile Photo</label>
+
+            {% if profile and profile.profile_photo %}
+
+                <img
+                    id="photoPreview"
+                    class="photo-preview"
+                    src="{{ url_for('static', filename='buddy_uploads/' + profile.profile_photo) }}"
+                    alt="Pet Buddy Profile Photo">
+
+            {% else %}
+
+                <div id="photoPlaceholder" class="photo-placeholder">
+                    👤
+                </div>
+
+                <img
+                    id="photoPreview"
+                    class="photo-preview"
+                    alt="New Profile Photo Preview"
+                    style="display:none;">
+
+            {% endif %}
+
+            <input
+                type="file"
+                name="profile_photo"
+                id="profilePhoto"
+                class="photo-input"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+            <p class="photo-hint">
+                Upload a clear profile picture. Accepted formats:
+                JPG, JPEG, PNG and WEBP. Maximum size: 8 MB.
+            </p>
+
+        </div>
+
+        <!-- EXPERIENCE -->
+
+        <div class="form-group">
+            <label>Experience (Years)</label>
+
+            <input type="number"
+                   name="experience_years"
+                   min="0"
+                   max="60"
+                   value="{{ profile.experience_years if profile else '' }}"
+                   required>
+        </div>
+
+        <!-- SERVICES -->
+
+        <div class="form-group">
+            <label>Services Offered</label>
+
+            <select name="services" id="services" required>
+                <option value="">Select a service</option>
+
+                {% for service in [
+                    'Pet Sitting',
+                    'Dog Walking',
+                    'Pet Boarding',
+                    'Pet Day Care',
+                    'Pet Feeding',
+                    'Multiple Services'
+                ] %}
+                    <option value="{{ service }}"
+                        {% if profile and profile.services == service %}selected{% endif %}>
+                        {{ service }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- LOCATION -->
+
+        <div class="form-group">
+            <label>Your Location</label>
+
+            <input type="text"
+                   name="location"
+                   placeholder="Enter your city or area"
+                   maxlength="150"
+                   value="{{ profile.location if profile else '' }}"
+                   required>
+        </div>
+
+        <!-- CHARGES -->
+
+        <div class="form-group">
+            <label>Charges Per Day (₹)</label>
+
+            <input type="number"
+                   name="charges_per_day"
+                   id="charges"
+                   min="1"
+                   max="100000"
+                   step="0.01"
+                   placeholder="Enter your daily charges"
+                   value="{{ profile.charges_per_day if profile else '' }}"
+                   required>
+
+            <div class="recommendation">
+
+                <p>💡 Recommended Daily Charges</p>
+
+                <p id="recommendationText">
+                    Select a service to see suggested charges.
+                </p>
+
+                <button type="button"
+                        class="suggestion-btn"
+                        id="useSuggestion"
+                        hidden>
+                    Use Recommended Charge
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Suggested starting prices only. You can adjust your
+                charges according to your experience, location and service.
+            </p>
+        </div>
+
+        <!-- ABOUT -->
+
+        <div class="form-group">
+            <label>About Yourself</label>
+
+            <textarea name="about"
+                      maxlength="1000"
+                      placeholder="Describe your experience and how you care for pets...">{{ profile.about if profile else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Buddy Profile
+        </button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('auth.buddy_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+
+    // PROFILE PHOTO PREVIEW
+
+    const profilePhoto = document.getElementById("profilePhoto");
+    const photoPreview = document.getElementById("photoPreview");
+    const photoPlaceholder = document.getElementById("photoPlaceholder");
+
+    profilePhoto.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please select a JPG, PNG or WEBP image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 8 * 1024 * 1024) {
+            alert("Photo size must be less than 8 MB.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+
+            photoPreview.src = event.target.result;
+            photoPreview.style.display = "block";
+
+            if (photoPlaceholder) {
+                photoPlaceholder.style.display = "none";
+            }
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+    // RECOMMENDED CHARGES
+
+    const serviceSelect = document.getElementById("services");
+    const chargesInput = document.getElementById("charges");
+    const recommendationText = document.getElementById("recommendationText");
+    const useSuggestion = document.getElementById("useSuggestion");
+
+    const recommendations = {
+
+        "Pet Sitting": {
+            min: 400,
+            max: 700,
+            suggested: 500
+        },
+
+        "Dog Walking": {
+            min: 200,
+            max: 400,
+            suggested: 300
+        },
+
+        "Pet Boarding": {
+            min: 600,
+            max: 1000,
+            suggested: 800
+        },
+
+        "Pet Day Care": {
+            min: 400,
+            max: 700,
+            suggested: 500
+        },
+
+        "Pet Feeding": {
+            min: 150,
+            max: 300,
+            suggested: 200
+        },
+
+        "Multiple Services": {
+            min: 800,
+            max: 1200,
+            suggested: 1000
+        }
+
+    };
+
+    let currentSuggestion = null;
+
+    function updateRecommendation() {
+
+        const selectedService = serviceSelect.value;
+        const data = recommendations[selectedService];
+
+        if (!data) {
+
+            recommendationText.textContent =
+                "Select a service to see suggested charges.";
+
+            useSuggestion.hidden = true;
+            currentSuggestion = null;
+
+            return;
+        }
+
+        currentSuggestion = data.suggested;
+
+        recommendationText.innerHTML =
+            "Suggested range: ₹" + data.min +
+            " – ₹" + data.max +
+            " per day<br><strong>Suggested amount: ₹" +
+            data.suggested + " / day</strong>";
+
+        useSuggestion.hidden = false;
+    }
+
+    serviceSelect.addEventListener("change", updateRecommendation);
+
+    useSuggestion.addEventListener("click", function() {
+
+        if (currentSuggestion !== null) {
+            chargesInput.value = currentSuggestion;
+        }
+
+    });
+
+    updateRecommendation();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f6ef;
+            color: #263b30;
+        }
+
+        header {
+            background: #174d38;
+            color: white;
+            padding: 20px 7%;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #26734d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .profile-card,
+        .rating-card,
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e99b50;
+        }
+
+        .profile h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .profile p {
+            color: #777;
+        }
+
+        .rating-overview {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .average {
+            font-size: 42px;
+            font-weight: bold;
+            color: #174d38;
+        }
+
+        .stars {
+            color: #e99b50;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        .muted {
+            color: #777;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .rating-row span {
+            min-width: 45px;
+            font-size: 14px;
+        }
+
+        .bar {
+            height: 9px;
+            background: #eeeeea;
+            border-radius: 10px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #e99b50;
+            border-radius: 10px;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 18px;
+            color: #174d38;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .reviewer {
+            font-weight: bold;
+        }
+
+        .review-date {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .profile {
+                align-items: flex-start;
+            }
+
+            .profile img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .profile h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🐾 PawBuddy AI</h2>
+</header>
+
+<div class="container">
+
+    <a href="{{ url_for('auth.find_buddies') }}" class="back-link">
+        ← Back to Find a Buddy
+    </a>
+
+    <!-- PET BUDDY PROFILE -->
+    <div class="profile-card">
+        <div class="profile">
+
+            {% if buddy['profile_photo'] %}
+                <img
+                    src="{{ url_for('static', filename='buddy_uploads/' ~ buddy['profile_photo']) }}"
+                    alt="Pet Buddy profile">
+            {% else %}
+                <img
+                    src="https://placehold.co/100x100?text=Buddy"
+                    alt="Default profile">
+            {% endif %}
+
+            <div>
+                <h1>{{ buddy['name'] }}</h1>
+                <p>Verified Pet Buddy</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RATING SUMMARY -->
+    <div class="rating-card">
+
+        <h2 class="section-title">Ratings and Reviews</h2>
+
+        {% set average = rating_summary['average'] or 0 %}
+        {% set total = rating_summary['total'] or 0 %}
+
+        <div class="rating-overview">
+
+            <div class="average">
+                {{ "%.1f"|format(average) }}
+            </div>
+
+            <div>
+                <div class="stars">★★★★★</div>
+
+                <p class="muted">
+                    Based on {{ total }} reviews
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STAR DISTRIBUTION -->
+        {% for number in [5, 4, 3, 2, 1] %}
+
+            {% set count = rating_summary[number|string ~ '_star'] or 0 %}
+
+            <div class="rating-row">
+
+                <span>{{ number }} ★</span>
+
+                <div class="bar">
+                    <div
+                        class="bar-fill"
+                        style="width: {{ (count / total * 100) if total else 0 }}%;">
+                    </div>
+                </div>
+
+                <span>{{ count }}</span>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- CUSTOMER REVIEWS -->
+    <h2 class="section-title">What Pet Parents Say</h2>
+
+    {% if reviews %}
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <div class="review-header">
+
+                    <div>
+
+                        <div class="reviewer">
+                            {{ review['parent_name'] }}
+                        </div>
+
+                        <div class="stars">
+
+                            {% for star in range(1, 6) %}
+
+                                {% if star <= review['rating']|int %}
+                                    ★
+                                {% else %}
+                                    <span style="color:#ddd;">★</span>
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="review-date">
+                        {{ review['created_at'] }}
+                    </div>
+
+                </div>
+
+                <p class="review-text">
+                    {{ review['review_text'] }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="review-card empty">
+            <h3>No reviews yet</h3>
+            <p>This Pet Buddy has not received any reviews yet.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

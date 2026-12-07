@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f2;
+            color: #26382d;
+        }
+
+        header {
+            background: #26734d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 24px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #e99b50;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #26734d;
+            margin-bottom: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .stat-card h3 {
+            color: #68776d;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #26734d;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            color: #26734d;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .filters a {
+            text-decoration: none;
+            padding: 9px 16px;
+            border: 1px solid #26734d;
+            border-radius: 5px;
+            color: #26734d;
+        }
+
+        .filters a.active,
+        .filters a:hover {
+            background: #26734d;
+            color: white;
+        }
+
+        .verification-card {
+            border: 1px solid #e1e8e1;
+            border-radius: 9px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .verification-card h3 {
+            color: #26734d;
+            margin-bottom: 12px;
+        }
+
+        .verification-card p {
+            margin: 8px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .Pending {
+            background: #fff0c9;
+            color: #936300;
+        }
+
+        .Approved {
+            background: #d9f5e2;
+            color: #176b37;
+        }
+
+        .Rejected {
+            background: #ffe0e0;
+            color: #a52a2a;
+        }
+
+        .document-link {
+            display: inline-block;
+            margin: 10px 0;
+            color: #26734d;
+            font-weight: bold;
+        }
+
+        .review-form {
+            margin-top: 15px;
+            display: grid;
+            gap: 12px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd6cd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        button {
+            background: #26734d;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1c593a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #68776d;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #e5f4e9;
+            color: #176b37;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🐾 PawBuddy AI | Admin Panel</h2>
+    <a href="{{ url_for('auth.admin_logout') }}">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, {{ session.get('admin_name', 'Admin') }}!</h1>
+        <p>Manage Pet Buddy verification requests.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Applications</h3>
+            <p>{{ summary.total or 0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p>{{ summary.pending or 0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Approved</h3>
+            <p>{{ summary.approved or 0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected</h3>
+            <p>{{ summary.rejected or 0 }}</p>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Pet Buddy Verification Applications</h2>
+
+        <div class="filters">
+            <a href="{{ url_for('auth.admin_dashboard', status='All') }}"
+               class="{{ 'active' if selected_status == 'All' else '' }}">
+                All
+            </a>
+
+            <a href="{{ url_for('auth.admin_dashboard', status='Pending') }}"
+               class="{{ 'active' if selected_status == 'Pending' else '' }}">
+                Pending
+            </a>
+
+            <a href="{{ url_for('auth.admin_dashboard', status='Approved') }}"
+               class="{{ 'active' if selected_status == 'Approved' else '' }}">
+                Approved
+            </a>
+
+            <a href="{{ url_for('auth.admin_dashboard', status='Rejected') }}"
+               class="{{ 'active' if selected_status == 'Rejected' else '' }}">
+                Rejected
+            </a>
+        </div>
+
+        {% if verifications %}
+
+            {% for item in verifications %}
+
+                <div class="verification-card">
+
+                    <h3>{{ item.full_name or 'Pet Buddy' }}</h3>
+
+                    <p><strong>Email:</strong>
+                        {{ item.email or 'Not available' }}
+                    </p>
+
+                    <p><strong>Identity Type:</strong>
+                        {{ item.identity_type }}
+                    </p>
+
+                    <p><strong>Submitted:</strong>
+                        {{ item.submitted_at or 'Not available' }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status {{ item.status }}">
+                            {{ item.status }}
+                        </span>
+                    </p>
+
+                    <a class="document-link"
+                       href="{{ url_for('auth.admin_verification_document', verification_id=item.id) }}"
+                       target="_blank">
+                        View Verification Document
+                    </a>
+
+                    {% if item.status == 'Pending' %}
+
+                        <form class="review-form"
+                              method="POST"
+                              action="{{ url_for('auth.admin_review_verification', verification_id=item.id) }}">
+
+                            <label><strong>Review Decision</strong></label>
+
+                            <select name="status" required>
+                                <option value="">Select Decision</option>
+                                <option value="Approved">Approve</option>
+                                <option value="Rejected">Reject</option>
+                            </select>
+
+                            <textarea name="admin_note"
+                                      maxlength="1000"
+                                      placeholder="Enter an optional review note..."></textarea>
+
+                            <button type="submit">
+                                Submit Decision
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <p><strong>Admin Note:</strong>
+                            {{ item.admin_note or 'No note provided' }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                <h3>No verification applications found.</h3>
+                <p>Applications will appear here when Pet Buddies submit their documents.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

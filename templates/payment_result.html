@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Result | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #26734d;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .details {
+            background: #f1f7f2;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .details p {
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #26734d;
+        }
+
+        .failed {
+            color: #c0392b;
+        }
+
+        a {
+            display: block;
+            padding: 13px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 12px;
+            background: #26734d;
+            color: white;
+            font-weight: bold;
+        }
+
+        a.secondary {
+            background: #eaf2ec;
+            color: #26734d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    {% if result.success %}
+
+        <div class="icon">✅</div>
+        <h1>Payment Successful!</h1>
+
+    {% else %}
+
+        <div class="icon">❌</div>
+        <h1>Payment Failed</h1>
+
+    {% endif %}
+
+    <p class="message">{{ result.message }}</p>
+
+    <div class="details">
+
+        <p>
+            <strong>Transaction ID:</strong>
+            {{ result.transaction_id or "Not generated" }}
+        </p>
+
+        <p>
+            <strong>Amount:</strong>
+            ₹{{ result.amount }}
+        </p>
+
+        <p>
+            <strong>Payment Status:</strong>
+
+            <span class="status {% if not result.success %}failed{% endif %}">
+                {{ result.status }}
+            </span>
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('auth.payment_history') }}">
+        View Payment History
+    </a>
+
+    <a class="secondary" href="{{ url_for('auth.parent_care_requests') }}">
+        Back to My Bookings
+    </a>
+
+</div>
+
+</body>
+</html>

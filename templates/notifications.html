@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7f2;
+            color: #26352b;
+        }
+
+        .navbar {
+            background: #26734d;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #26734d;
+            font-size: 28px;
+        }
+
+        .count {
+            color: #66756b;
+            margin-top: 8px;
+        }
+
+        .mark-all {
+            background: #26734d;
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .notification {
+            background: white;
+            border: 1px solid #e1e8e1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .notification.unread {
+            background: #edf7ef;
+            border-left: 5px solid #26734d;
+        }
+
+        .notification h3 {
+            color: #26734d;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .notification p {
+            line-height: 1.5;
+            color: #4e5c52;
+        }
+
+        .notification small {
+            display: block;
+            margin-top: 10px;
+            color: #879188;
+        }
+
+        .read-btn {
+            background: #e99b50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 12px;
+            color: #68766b;
+        }
+
+        .empty h2 {
+            color: #26734d;
+            margin-bottom: 10px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #26734d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .notification {
+                flex-direction: column;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .navbar a {
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🐾 PawBuddy AI</div>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if session.get('user_role') == 'Pet Parent' %}
+                <a href="{{ url_for('auth.parent_dashboard') }}">Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('auth.buddy_dashboard') }}">Dashboard</a>
+            {% endif %}
+
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <div>
+                <h1>🔔 Notifications</h1>
+                <p class="count">
+                    You have {{ unread_count }} unread notification(s).
+                </p>
+            </div>
+
+            {% if unread_count > 0 %}
+            <form method="POST"
+                  action="{{ url_for('auth.read_all_notifications') }}">
+                <button type="submit" class="mark-all">
+                    Mark All as Read
+                </button>
+            </form>
+            {% endif %}
+        </div>
+
+        {% if notifications %}
+
+            {% for notification in notifications %}
+
+                <div class="notification {% if not notification['is_read'] %}unread{% endif %}">
+
+                    <div>
+                        <h3>
+                            {% if not notification['is_read'] %}
+                                🔵
+                            {% else %}
+                                ✓
+                            {% endif %}
+
+                            {{ notification['title'] }}
+                        </h3>
+
+                        <p>{{ notification['message'] }}</p>
+
+                        <small>
+                            {{ notification['created_at'] }}
+                        </small>
+                    </div>
+
+                    {% if not notification['is_read'] %}
+                    <form method="POST"
+                          action="{{ url_for('auth.read_notification', notification_id=notification['id']) }}">
+                        <button type="submit" class="read-btn">
+                            Mark as Read
+                        </button>
+                    </form>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                <h2>🐾 No Notifications Yet</h2>
+                <p>When you receive booking updates, they will appear here.</p>
+            </div>
+
+        {% endif %}
+
+        {% if session.get('user_role') == 'Pet Parent' %}
+            <a href="{{ url_for('auth.parent_dashboard') }}" class="back">
+                ← Back to Dashboard
+            </a>
+        {% else %}
+            <a href="{{ url_for('auth.buddy_dashboard') }}" class="back">
+                ← Back to Dashboard
+            </a>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

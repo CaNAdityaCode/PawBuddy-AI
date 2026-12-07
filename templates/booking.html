@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Booking | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f5;
+            color: #263b30;
+        }
+
+        header {
+            background: #176b45;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 0 18px;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 32px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #176b45;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #68756d;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .buddy-info {
+            background: #edf7f0;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .buddy-info strong {
+            color: #176b45;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd8cf;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #21945e;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .price-box {
+            background: #fff7e9;
+            border: 1px solid #f1d8a9;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            line-height: 2;
+        }
+
+        .price-box h3 {
+            color: #176b45;
+            margin-bottom: 8px;
+        }
+
+        .total {
+            font-size: 25px;
+            font-weight: bold;
+            color: #176b45;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        button, .back-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        button {
+            background: #176b45;
+            color: white;
+        }
+
+        button:hover {
+            background: #105335;
+        }
+
+        .back-btn {
+            background: #e9efeb;
+            color: #263b30;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            background: #fff0ed;
+            color: #a83220;
+        }
+
+        .flash.success {
+            background: #e8f7ed;
+            color: #176b45;
+        }
+
+        @media(max-width: 550px) {
+            .booking-card {
+                padding: 22px 17px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🐾 PawBuddy AI</h2>
+    <a href="{{ url_for('auth.find_buddies') }}">← Back to Pet Buddies</a>
+</header>
+
+<div class="container">
+
+    <div class="booking-card">
+
+        <h1>Request a Booking</h1>
+
+        <p class="subtitle">
+            Complete the details below to send a care request
+            to your selected Pet Buddy.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="buddy-info">
+            <h3>Selected Pet Buddy</h3>
+
+            <p>
+                <strong>Name:</strong>
+                {{ buddy["full_name"] }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ buddy["location"] }}
+            </p>
+
+            <p>
+                <strong>Daily Charges:</strong>
+                ₹{{ "%.2f"|format(buddy["charges_per_day"]) }}
+            </p>
+
+            <p>
+                <strong>Experience:</strong>
+                {{ buddy["experience_years"] }} years
+            </p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('auth.request_booking', buddy_id=buddy['user_id']) }}">
+
+            <div class="form-group">
+                <label for="pet_id">Select Your Pet *</label>
+
+                <select name="pet_id" id="pet_id" required>
+                    <option value="">Choose your pet</option>
+
+                    {% for pet in pets %}
+                        <option value="{{ pet['id'] }}">
+                            {{ pet["pet_name"] }} -
+                            {{ pet["animal_type"] }}
+                            {% if pet["breed"] %}
+                                ({{ pet["breed"] }})
+                            {% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="service">Select Service *</label>
+
+                <select name="service" id="service" required>
+                    <option value="">Choose a service</option>
+
+                    {% for service in services %}
+                        <option value="{{ service }}">
+                            {{ service }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="booking_date">Booking Start Date *</label>
+
+                <input
+                    type="date"
+                    name="booking_date"
+                    id="booking_date"
+                    min="{{ min_date }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="duration_days">Duration (Days) *</label>
+
+                <input
+                    type="number"
+                    name="duration_days"
+                    id="duration_days"
+                    min="1"
+                    max="365"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <div class="price-box">
+                <h3>Booking Cost Estimate</h3>
+
+                <p>
+                    Daily Charges:
+                    ₹<span id="dailyCharge">{{ "%.2f"|format(buddy["charges_per_day"]) }}</span>
+                </p>
+
+                <p>
+                    Duration:
+                    <span id="durationDisplay">1</span> day(s)
+                </p>
+
+                <p>
+                    Estimated Total:
+                </p>
+
+                <div class="total">
+                    ₹<span id="totalAmount">{{ "%.2f"|format(buddy["charges_per_day"]) }}</span>
+                </div>
+
+                <p class="note">
+                    This is an estimate based on the Buddy's current
+                    daily charges. Final booking confirmation depends
+                    on the Buddy accepting your request.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Message (Optional)</label>
+
+                <textarea
+                    name="message"
+                    id="message"
+                    maxlength="1000"
+                    placeholder="Tell the Pet Buddy about your pet or any special care instructions..."
+                ></textarea>
+            </div>
+
+            <div class="buttons">
+                <a href="{{ url_for('auth.find_buddies') }}"
+                   class="back-btn">
+                    Cancel
+                </a>
+
+                <button type="submit">
+                    Send Booking Request →
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+    const dailyRate = Number(
+        {{ buddy["charges_per_day"]|tojson }}
+    );
+
+    const durationInput = document.getElementById("duration_days");
+    const durationDisplay = document.getElementById("durationDisplay");
+    const totalAmount = document.getElementById("totalAmount");
+
+    function updateTotal() {
+        let days = parseInt(durationInput.value, 10);
+
+        if (!Number.isFinite(days) || days < 1) {
+            days = 1;
+        }
+
+        if (days > 365) {
+            days = 365;
+        }
+
+        durationDisplay.textContent = days;
+        totalAmount.textContent = (dailyRate * days).toFixed(2);
+    }
+
+    durationInput.addEventListener("input", updateTotal);
+    updateTotal();
+</script>
+
+</body>
+</html>

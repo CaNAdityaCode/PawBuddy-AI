@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pets | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f2;
+            color: #263b30;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            color: #26734d;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .add-btn {
+            background: #26734d;
+            color: white;
+            padding: 13px 21px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #1d5c3d;
+            transform: translateY(-2px);
+        }
+
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .pet-photo, .placeholder {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .placeholder {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e9f1e9;
+            font-size: 75px;
+        }
+
+        .pet-info {
+            padding: 23px;
+        }
+
+        .pet-info h2 {
+            color: #26734d;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .pet-info p {
+            margin: 12px 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .pet-info strong {
+            color: #263b30;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .edit-btn, .delete-btn, .view-btn {
+            display: inline-block;
+            border: none;
+            padding: 11px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .edit-btn {
+            background: #26734d;
+        }
+
+        .edit-btn:hover {
+            background: #1d5c3d;
+        }
+
+        .view-btn {
+            background: #e58a35;
+        }
+
+        .view-btn:hover {
+            background: #c87524;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #b52a38;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 65px 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .empty .emoji {
+            font-size: 65px;
+            margin-bottom: 18px;
+        }
+
+        .empty h2 {
+            color: #26734d;
+        }
+
+        .empty p {
+            color: #777;
+            margin: 15px 0 25px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            color: #26734d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: #e5f5e9;
+            color: #26734d;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 22px 14px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .add-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .pet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>My Pets 🐾</h1>
+
+        <a href="{{ url_for('auth.add_pet_route') }}" class="add-btn">
+            + Add New Pet
+        </a>
+    </div>
+
+    <p class="subtitle">
+        Manage your lovely pets and keep their profiles updated with PawBuddy AI.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if pets %}
+
+        <div class="pet-grid">
+
+            {% for pet in pets %}
+
+                <div class="pet-card">
+
+                    {% if pet['photo_filename'] %}
+                        <img
+                            src="{{ url_for('static', filename='pet_uploads/' + pet['photo_filename']) }}"
+                            alt="Photo of {{ pet['pet_name'] }}"
+                            class="pet-photo">
+                    {% else %}
+                        <div class="placeholder">
+                            {% if pet['animal_type'] == 'Dog' %}
+                                🐕
+                            {% elif pet['animal_type'] == 'Cat' %}
+                                🐈
+                            {% else %}
+                                🐦
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <div class="pet-info">
+
+                        <h2>{{ pet['pet_name'] }}</h2>
+
+                        <p><strong>Animal:</strong>
+                            {{ pet['animal_type'] }}</p>
+
+                        <p><strong>Breed:</strong>
+                            {{ pet['breed'] or 'Not provided' }}</p>
+
+                        <p><strong>Age:</strong>
+                            {{ pet['age'] or 'Not provided' }}</p>
+
+                        <p><strong>Gender:</strong>
+                            {{ pet['gender'] or 'Not provided' }}</p>
+
+                        <p><strong>Weight:</strong>
+                            {% if pet['weight'] is not none %}
+                                {{ pet['weight'] }} {{ pet['weight_unit'] }}
+                            {% else %}
+                                Not provided
+                            {% endif %}
+                        </p>
+
+                        <div class="actions">
+
+                            <a href="{{ url_for('auth.pet_details', pet_id=pet['id']) }}"
+                               class="view-btn">
+                                👁️ View Details
+                            </a>
+
+                            <a href="{{ url_for('auth.edit_pet_route', pet_id=pet['id']) }}"
+                               class="edit-btn">
+                                ✏️ Edit Profile
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('auth.delete_pet_route', pet_id=pet['id']) }}"
+                                  onsubmit="return confirm('Are you sure you want to permanently delete this pet profile?');">
+
+                                <button type="submit" class="delete-btn">
+                                    🗑️ Delete Pet
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <div class="emoji">🐾</div>
+
+            <h2>No Pets Added Yet</h2>
+
+            <p>Add your first pet to create its PawBuddy profile.</p>
+
+            <a href="{{ url_for('auth.add_pet_route') }}"
+               class="add-btn">
+                Add Your First Pet
+            </a>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('auth.parent_dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

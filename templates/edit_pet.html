@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Pet | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f3;
+            padding: 30px 15px;
+            color: #263b30;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #26734d;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5ded7;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #26734d;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .current-photo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #26734d;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d5c3d;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #26734d;
+            text-decoration: none;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Pet Profile 🐾</h1>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          action="{{ url_for('auth.edit_pet_route', pet_id=pet['id']) }}">
+
+        <div class="form-group">
+            <label for="pet_name">Pet Name *</label>
+            <input type="text" id="pet_name" name="pet_name"
+                   value="{{ pet['pet_name'] }}"
+                   maxlength="60" required>
+        </div>
+
+        <div class="form-group">
+            <label for="animal_type">Animal Type *</label>
+            <select id="animal_type" name="animal_type" required>
+                <option value="Dog" {% if pet['animal_type'] == 'Dog' %}selected{% endif %}>Dog</option>
+                <option value="Cat" {% if pet['animal_type'] == 'Cat' %}selected{% endif %}>Cat</option>
+                <option value="Bird" {% if pet['animal_type'] == 'Bird' %}selected{% endif %}>Bird</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="breed">Breed</label>
+            <input type="text" id="breed" name="breed"
+                   value="{{ pet['breed'] or '' }}" maxlength="80">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="text" id="age" name="age"
+                       value="{{ pet['age'] or '' }}" maxlength="30">
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="">Select gender</option>
+                    <option value="Male" {% if pet['gender'] == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if pet['gender'] == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Unknown" {% if pet['gender'] == 'Unknown' %}selected{% endif %}>Unknown</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="weight">Weight</label>
+                <input type="number" id="weight" name="weight"
+                       value="{{ pet['weight'] if pet['weight'] is not none else '' }}"
+                       min="0.01" max="1000" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="weight_unit">Weight Unit</label>
+                <select id="weight_unit" name="weight_unit">
+                    <option value="kg" {% if pet['weight_unit'] == 'kg' %}selected{% endif %}>Kilograms (kg)</option>
+                    <option value="g" {% if pet['weight_unit'] == 'g' %}selected{% endif %}>Grams (g)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="pet_photo">Change Pet Photo</label>
+
+            {% if pet['photo_filename'] %}
+                <img
+                    src="{{ url_for('static', filename='pet_uploads/' + pet['photo_filename']) }}"
+                    alt="Current pet photo"
+                    class="current-photo">
+            {% endif %}
+
+            <input type="file" id="pet_photo" name="pet_photo"
+                   accept=".jpg,.jpeg,.png,.webp">
+        </div>
+
+        <button type="submit">Update Pet Profile</button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('auth.my_pets') }}">
+        ← Back to My Pets
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | PawBuddy AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7ef;
+            color: #26352e;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 12px #0000000b;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #28543e;
+        }
+
+        .logo span {
+            color: #e99b50;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .notification-link {
+            background: #edf7ef;
+            color: #28543e;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .notification-link:hover {
+            background: #dcefe0;
+        }
+
+        .notification-count {
+            display: inline-block;
+            background: #e99b50;
+            color: white;
+            font-size: 12px;
+            min-width: 20px;
+            height: 20px;
+            line-height: 20px;
+            text-align: center;
+            border-radius: 50%;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+
+        .logout {
+            background: #28543e;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+        }
+
+        .logout:hover {
+            background: #1c3d2c;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            background: #28543e;
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #dce9df;
+            line-height: 1.7;
+        }
+
+        .role {
+            display: inline-block;
+            background: #e99b50;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #e5ecdf;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        .card .icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #28543e;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #77847b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .status {
+            margin-top: 15px;
+            color: #b87532;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status.approved {
+            color: #26734d;
+        }
+
+        .status.pending {
+            color: #b87532;
+        }
+
+        .status.rejected {
+            color: #bd3939;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #28543e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            color: #e99b50;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #78847b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 28px 22px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🐾 PawBuddy<span>AI</span></div>
+
+    <div class="header-actions">
+
+        <a href="{{ url_for('auth.notifications') }}"
+           class="notification-link">
+
+            🔔 Notifications
+
+            {% if unread_count > 0 %}
+                <span class="notification-count">
+                    {{ unread_count }}
+                </span>
+            {% endif %}
+
+        </a>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <section class="welcome">
+
+        <h1>Welcome, {{ user_name }}!</h1>
+
+        {% if role == "Pet Parent" %}
+
+            <p>
+                Manage your pet's information, explore pet-care services
+                and discover helpful AI-powered pet guidance.
+            </p>
+
+        {% else %}
+
+            <p>
+                Welcome to the PawBuddy Pet Buddy community.
+                Prepare your profile and get ready to offer pet-care services.
+            </p>
+
+        {% endif %}
+
+        <span class="role">{{ role }}</span>
+
+    </section>
+
+
+    {% if role == "Pet Parent" %}
+
+    <section class="dashboard-grid">
+
+        <div class="card">
+            <div class="icon">🐶</div>
+            <h2>My Pets</h2>
+            <p>
+                Manage your pet profiles and keep their
+                important information organised.
+            </p>
+
+            <a href="{{ url_for('auth.my_pets') }}"
+               style="display:inline-block; margin:8px 8px 0 0; color:#26734d; font-weight:bold;">
+                View My Pets
+            </a>
+
+            <a href="{{ url_for('auth.add_pet_route') }}"
+               style="display:inline-block; margin:8px 0 0; color:#26734d; font-weight:bold;">
+                + Add Pet
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">🤖</div>
+            <h2>AI Pet Identification</h2>
+            <p>
+                Identify your dog's, cat's or bird's breed
+                using the PawBuddy AI model.
+            </p>
+
+            <a class="home-link" href="{{ url_for('home') }}#identify">
+                Identify Your Pet →
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">🍎</div>
+            <h2>Feeding Guidance</h2>
+            <p>
+                Get general feeding recommendations based
+                on your pet's details.
+            </p>
+
+            <a class="home-link" href="{{ url_for('home') }}#identify">
+                Explore Feeding Guidance →
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">🐾</div>
+            <h2>Find a Pet Buddy</h2>
+            <p>
+                Browse registered Pet Buddies, check their
+                experience, services, location and daily charges.
+            </p>
+
+            <a class="home-link"
+               href="{{ url_for('auth.find_buddies') }}">
+                Explore Pet Buddies →
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">📋</div>
+            <h2>My Care Requests</h2>
+            <p>
+                View your booking requests, check whether
+                they are pending, accepted or completed,
+                and cancel pending requests.
+            </p>
+
+            <a class="home-link"
+               href="{{ url_for('auth.parent_care_requests') }}">
+                View My Requests →
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">🔔</div>
+            <h2>Notifications</h2>
+            <p>
+                Stay updated about booking confirmations,
+                request status changes and other important updates.
+            </p>
+
+            {% if unread_count > 0 %}
+                <div class="status">
+                    {{ unread_count }} unread notification(s)
+                </div>
+            {% else %}
+                <div class="status">
+                    You are all caught up!
+                </div>
+            {% endif %}
+
+            <a class="home-link"
+               href="{{ url_for('auth.notifications') }}">
+                View Notifications →
+            </a>
+        </div>
+
+    </section>
+
+
+    {% elif role == "Pet Buddy" %}
+
+    <section class="dashboard-grid">
+
+        <!-- BUDDY PROFILE -->
+        <div class="card">
+
+            <div class="icon">👤</div>
+
+            <h2>My Buddy Profile</h2>
+
+            <p>
+                Add your personal details, experience,
+                services, location and daily charges.
+            </p>
+
+            <a class="home-link"
+               href="{{ url_for('auth.buddy_profile') }}">
+                Complete / Edit Profile →
+            </a>
+
+        </div>
+
+
+        <!-- UPDATED VERIFICATION -->
+        <div class="card">
+
+            <div class="icon">🛡️</div>
+
+            <h2>Verification Status</h2>
+
+            {% if verification and verification.status == "Approved" %}
+
+                <p>
+                    Your identity document has been approved.
+                    Your Pet Buddy account is verified.
+                </p>
+
+                <div class="status approved">
+                    ✓ Verified
+                </div>
+
+            {% elif verification and verification.status == "Pending" %}
+
+                <p>
+                    Your identity document has been submitted
+                    and is waiting for admin review.
+                </p>
+
+                <div class="status pending">
+                    ⏳ Verification Pending
+                </div>
+
+            {% elif verification and verification.status == "Rejected" %}
+
+                <p>
+                    Your verification request was rejected.
+                    Please review the admin note and submit again.
+                </p>
+
+                <div class="status rejected">
+                    ✗ Verification Rejected
+                </div>
+
+            {% else %}
+
+                <p>
+                    Your account is not verified yet.
+                    Submit an identity document to request verification.
+                </p>
+
+                <div class="status">
+                    Not Verified
+                </div>
+
+            {% endif %}
+
+            <a class="home-link"
+               href="{{ url_for('auth.buddy_verification') }}">
+                {% if verification and verification.status == "Approved" %}
+                    View Verification →
+                {% elif verification and verification.status == "Pending" %}
+                    View Submission →
+                {% elif verification and verification.status == "Rejected" %}
+                    Resubmit Document →
+                {% else %}
+                    Verify My Account →
+                {% endif %}
+            </a>
+
+        </div>
+
+
+        <!-- CARE REQUESTS -->
+        <div class="card">
+
+            <div class="icon">📩</div>
+
+            <h2>Care Requests</h2>
+
+            <p>
+                View incoming booking requests from Pet Parents.
+                Accept or reject requests and mark accepted
+                bookings as completed.
+            </p>
+
+            <a class="home-link"
+               href="{{ url_for('auth.buddy_care_requests') }}">
+                Manage Care Requests →
+            </a>
+
+        </div>
+
+
+        <!-- EARNINGS -->
+        <div class="card">
+
+            <div class="icon">💰</div>
+
+            <h2>Earnings</h2>
+
+            <p>
+                View your service bookings and earnings
+                through the PawBuddy platform.
+            </p>
+
+            <div class="status">Coming soon</div>
+
+        </div>
+
+
+        <!-- NOTIFICATIONS -->
+        <div class="card">
+
+            <div class="icon">🔔</div>
+
+            <h2>Notifications</h2>
+
+            <p>
+                Receive updates about new booking requests,
+                booking status and important account activities.
+            </p>
+
+            {% if unread_count > 0 %}
+                <div class="status">
+                    {{ unread_count }} unread notification(s)
+                </div>
+            {% else %}
+                <div class="status">
+                    You are all caught up!
+                </div>
+            {% endif %}
+
+            <a class="home-link"
+               href="{{ url_for('auth.notifications') }}">
+                View Notifications →
+            </a>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('home') }}" class="home-link">
+        ← Back to PawBuddy Home
+    </a>
+
+</main>
+
+
+<footer>
+    © 2026 PawBuddy AI. All rights reserved.
+</footer>
+
+</body>
+</html>
