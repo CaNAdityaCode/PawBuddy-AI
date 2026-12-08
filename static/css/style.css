@@ -1,0 +1,546 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffdf9;
+    color: #26352e;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px #0000000b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #244d3b;
+    text-decoration: none;
+}
+
+.logo span,
+.hero h1 span {
+    color: #e99b50;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #405448;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e99b50;
+}
+
+.nav-btn,
+.primary-btn {
+    background: #28543e;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 540px;
+    padding: 70px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: #f3f7ef;
+}
+
+.hero-content {
+    max-width: 510px;
+}
+
+.tagline {
+    color: #d58c43;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 62px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.tagline) {
+    color: #65736b;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    padding: 13px 20px;
+    border: 1px solid #28543e;
+    color: #28543e;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.hero-note {
+    margin-top: 30px;
+    color: #647568;
+}
+
+.hero-image {
+    width: 45%;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+/* COMMON SECTIONS */
+
+.section {
+    padding: 75px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: #77847b;
+    line-height: 1.6;
+}
+
+/* SERVICES AND BUDDY CARDS */
+
+.service-grid,
+.buddy-grid,
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card,
+.buddy-card {
+    background: white;
+    padding: 30px 24px;
+    border-radius: 15px;
+    border: 1px solid #e9eee8;
+    box-shadow: 0 5px 20px #00000008;
+    text-align: center;
+}
+
+.service-icon {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.service-card h3,
+.buddy-card h3 {
+    margin-bottom: 12px;
+}
+
+.service-card p,
+.buddy-card p {
+    color: #77847b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.buddies-section {
+    background: #f6f8f3;
+}
+
+.buddy-avatar {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+.buddy-info {
+    margin: 17px 0;
+    color: #3d7453;
+    font-weight: bold;
+}
+
+.buddy-card button,
+.camera-buttons button,
+.upload-btn,
+.identify-btn {
+    border: none;
+    padding: 12px 19px;
+    border-radius: 7px;
+    background: #28543e;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.demo-note {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #78847b;
+}
+
+/* PET IDENTIFICATION SECTION */
+
+.identify-section {
+    padding: 75px 20px;
+    background: #fffaf2;
+}
+
+.camera-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid #eee5d7;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #00000008;
+    text-align: center;
+}
+
+#cameraPreview,
+#photoPreview {
+    display: none;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+#cameraMessage {
+    padding: 65px 10px;
+    background: #f3f6f0;
+    border-radius: 10px;
+    color: #738075;
+    margin-bottom: 20px;
+}
+
+.camera-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.camera-buttons button:hover,
+.upload-btn:hover {
+    background: #193e2c;
+}
+
+.upload-btn {
+    display: inline-block;
+}
+
+.identify-btn {
+    display: block;
+    margin: 20px auto 10px;
+    background: #e99b50;
+    padding: 14px 25px;
+    font-weight: bold;
+}
+
+.identify-btn:hover {
+    background: #d8893d;
+}
+
+#identifyResult {
+    color: #52645a;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+/* FEEDING PLAN SECTION */
+
+#feedingSection {
+    margin-top: 30px;
+    padding: 28px;
+    background: #fbfcf8;
+    border: 1px solid #e5ecdf;
+    border-radius: 16px;
+    text-align: left;
+}
+
+#feedingSection h2 {
+    color: #28543e;
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#feedingSection > p {
+    text-align: center;
+    color: #718075;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* FEEDING FORM */
+
+#feedingForm {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+#feedingForm label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #344d3e;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#feedingForm input,
+#feedingForm select,
+#feedingForm textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce5da;
+    border-radius: 8px;
+    background: white;
+    color: #26352e;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+#feedingForm input:focus,
+#feedingForm select:focus,
+#feedingForm textarea:focus {
+    border-color: #3d7453;
+    box-shadow: 0 0 0 3px #3d745318;
+}
+
+#feedingForm textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+#feedingForm button {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #e99b50;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#feedingForm button:hover {
+    background: #d8893d;
+}
+
+/* GENERATED FEEDING PLAN */
+
+#feedingResult {
+    margin-top: 30px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e5ecdf;
+    border-radius: 14px;
+    color: #405448;
+    text-align: left;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#feedingResult h2,
+#feedingResult h3 {
+    color: #28543e;
+    margin-bottom: 12px;
+}
+
+#feedingResult h3 {
+    font-size: 21px;
+}
+
+#feedingResult h4 {
+    color: #b87532;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+#feedingResult p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#feedingResult ul {
+    padding-left: 22px;
+    margin-bottom: 15px;
+}
+
+#feedingResult li {
+    padding: 4px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#feedingResult li::marker {
+    color: #e99b50;
+}
+
+/* HOW IT WORKS */
+
+.steps-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.steps-grid div {
+    padding: 20px;
+}
+
+.steps-grid span {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e99b50;
+}
+
+.steps-grid h3 {
+    margin: 14px 0 8px;
+}
+
+.steps-grid p {
+    color: #77847b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    background: #234a37;
+    color: white;
+}
+
+footer p {
+    margin-top: 12px;
+    color: #d4e1d8;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 800px) {
+    .navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 50px 7%;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .service-grid,
+    .buddy-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .camera-box {
+        padding: 22px 16px;
+    }
+
+    #feedingSection {
+        padding: 20px 15px;
+    }
+
+    #feedingResult {
+        padding: 18px;
+    }
+}
+
+@media(max-width: 480px) {
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .identify-section {
+        padding: 50px 12px;
+    }
+
+    .camera-buttons {
+        flex-direction: column;
+    }
+
+    .camera-buttons button,
+    .upload-btn {
+        width: 100%;
+    }
+}
