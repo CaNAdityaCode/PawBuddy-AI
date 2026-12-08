@@ -93,17 +93,16 @@ PawBuddy-AI/
 │   └── README.md
 │
 ├── templates/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   ├── dashboard.html
-│   └── other HTML templates
+│   └── HTML templates
 │
-├── css/
-│   └── style.css
-│
-├── js/
-│   └── app.js
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── app.js
+│   ├── uploads/
+│   ├── pet_uploads/
+│   └── buddy_uploads/
 │
 ├── app.py
 ├── auth.py
@@ -112,7 +111,6 @@ PawBuddy-AI/
 ├── requirements.txt
 ├── train_model.py
 ├── evaluate_model.py
-├── check_duplicates.py
 └── README.md
 ```
 
